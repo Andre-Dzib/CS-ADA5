@@ -3,8 +3,15 @@ package gestor;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Encargado de probar la clase gestor
+ */
 public class GestorInventarioTest {
 
+    /**
+     * test: precio final - descuento 0
+     * retorna precio base
+     */
     @Test
     public void calcularPrecioFinal_ConDescuentoCero_RetornaPrecioBase() {
         // Arrange
@@ -16,6 +23,10 @@ public class GestorInventarioTest {
         assertEquals(200.0, resultado, 0.001);
     }
 
+    /**
+     * test: precio final - descuento total y cliente frecuente
+     * Debe retornar 0
+     */
     @Test
     public void calcularPrecioFinal_ConDescuentoTotalYClienteFrecuente_RetornaCero() {
         // Arrange
@@ -27,6 +38,10 @@ public class GestorInventarioTest {
         assertEquals(0.0, resultado, 0.001);
     }
 
+    /**
+     * test: precio final - descuento negativo
+     * Debe dispara excepcion
+     */
     @Test
     public void calcularPrecioFinal_ConDescuentoNegativo_LanzaExcepcion() {
         // Arrange
@@ -38,6 +53,10 @@ public class GestorInventarioTest {
         });
     }
 
+    /**
+     * test: stock suficiente - con stock solicitado exacto al stock actual
+     * debe devolver true
+     */
     @Test
     public void hayStockSuficiente_ConStockExacto_RetornaTrue() {
         // Arrange
@@ -48,6 +67,10 @@ public class GestorInventarioTest {
         assertTrue(resultado);
     }
 
+    /**
+     * test: stock suficiente - con stock actual menor al stock solicitado
+     * debe retornar false
+     */
     @Test
     public void hayStockSuficiente_ConStockMenor_RetornaFalse() {
         // Arrange
@@ -58,6 +81,10 @@ public class GestorInventarioTest {
         assertFalse(resultado);
     }
 
+    /**
+     * test: stock suficiente - stock solicitado 0
+     * debe retornar false
+     */
     @Test
     public void hayStockSuficiente_ConCantidadSolicitadaCero_RetornaFalse() {
         // Arrange
@@ -68,6 +95,10 @@ public class GestorInventarioTest {
         assertFalse(resultado);
     }
 
+    /**
+     * test: cogio por lote - categoria nula
+     * debe retornar null
+     */
     @Test
     public void generarCodigoLote_ConCategoriaNula_RetornaNull() {
         // Arrange
@@ -78,6 +109,10 @@ public class GestorInventarioTest {
         assertNull(resultado);
     }
 
+    /**
+     * test: codigo de lote - categoria vacia
+     * debe retornar null
+     */
     @Test
     public void generarCodigoLote_ConCategoriaVacia_RetornaNull() {
         // Arrange
@@ -88,6 +123,10 @@ public class GestorInventarioTest {
         assertNull(resultado);
     }
 
+    /**
+     * test: codigo de lote - numero = 0
+     * debe lanzar excepcion
+     */
     @Test
     public void generarCodigoLote_ConNumeroCero_LanzaExcepcion() {
         // Arrange
@@ -98,6 +137,10 @@ public class GestorInventarioTest {
         });
     }
 
+    /**
+     * test: codigo de lote - numero negativo
+     * debe lanzar exepcion
+     */
     @Test
     public void generarCodigoLote_ConNumeroNegativo_LanzaExcepcion() {
         // Arrange
