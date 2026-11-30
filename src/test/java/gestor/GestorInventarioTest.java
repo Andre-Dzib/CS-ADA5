@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Encargado de probar la clase gestor
+ * @author Gioser Andre Dzib Chan
+ * @version 1.0
  */
 public class GestorInventarioTest {
 

@@ -5,6 +5,8 @@ package gestor;
 
 /**
  * Clase inventario
+ * @author Gioser Andre Dzib Chan
+ * @version 1.0
  */
 public class GestorInventario {
     /**
